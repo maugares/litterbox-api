@@ -1,4 +1,4 @@
-import { Env, getProperties } from "./tuya";
+import { getProperties } from "./tuya";
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
