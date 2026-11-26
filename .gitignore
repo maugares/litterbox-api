@@ -165,3 +165,6 @@ dist
 .env*
 !.env.example
 .wrangler/
+
+# Production API token (copy into the PWA)
+.prod-api-token
