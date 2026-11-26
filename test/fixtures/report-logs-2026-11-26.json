@@ -1,0 +1,132 @@
+[
+ {
+  "code": "monitoring",
+  "value": "true",
+  "eventTime": 1795660336395
+ },
+ {
+  "code": "monitoring",
+  "value": "false",
+  "eventTime": 1795660393770
+ },
+ {
+  "code": "cat_weight",
+  "value": "3960",
+  "eventTime": 1795660393775
+ },
+ {
+  "code": "excretion_time_day",
+  "value": "57",
+  "eventTime": 1795660393927
+ },
+ {
+  "code": "monitoring",
+  "value": "true",
+  "eventTime": 1795660398713
+ },
+ {
+  "code": "monitoring",
+  "value": "false",
+  "eventTime": 1795660478851
+ },
+ {
+  "code": "cat_weight",
+  "value": "3970",
+  "eventTime": 1795660478855
+ },
+ {
+  "code": "excretion_time_day",
+  "value": "80",
+  "eventTime": 1795660478961
+ },
+ {
+  "code": "monitoring",
+  "value": "true",
+  "eventTime": 1795660485774
+ },
+ {
+  "code": "monitoring",
+  "value": "false",
+  "eventTime": 1795660502593
+ },
+ {
+  "code": "cat_weight",
+  "value": "1810",
+  "eventTime": 1795660502596
+ },
+ {
+  "code": "excretion_time_day",
+  "value": "16",
+  "eventTime": 1795660502703
+ },
+ {
+  "code": "Clean",
+  "value": "true",
+  "eventTime": 1795660679768
+ },
+ {
+  "code": "Clean",
+  "value": "false",
+  "eventTime": 1795660953484
+ },
+ {
+  "code": "monitoring",
+  "value": "true",
+  "eventTime": 1795686475218
+ },
+ {
+  "code": "monitoring",
+  "value": "false",
+  "eventTime": 1795686484157
+ },
+ {
+  "code": "monitoring",
+  "value": "true",
+  "eventTime": 1795686500937
+ },
+ {
+  "code": "monitoring",
+  "value": "false",
+  "eventTime": 1795686644396
+ },
+ {
+  "code": "cat_weight",
+  "value": "3940",
+  "eventTime": 1795686644398
+ },
+ {
+  "code": "excretion_time_day",
+  "value": "144",
+  "eventTime": 1795686644505
+ },
+ {
+  "code": "monitoring",
+  "value": "true",
+  "eventTime": 1795686647352
+ },
+ {
+  "code": "monitoring",
+  "value": "false",
+  "eventTime": 1795686659224
+ },
+ {
+  "code": "cat_weight",
+  "value": "1910",
+  "eventTime": 1795686659228
+ },
+ {
+  "code": "excretion_time_day",
+  "value": "11",
+  "eventTime": 1795686659334
+ },
+ {
+  "code": "Clean",
+  "value": "true",
+  "eventTime": 1795686836383
+ },
+ {
+  "code": "Clean",
+  "value": "false",
+  "eventTime": 1795687110629
+ }
+]

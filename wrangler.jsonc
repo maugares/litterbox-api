@@ -12,10 +12,16 @@
 	},
 	"triggers": {
 		"crons": [
-			"* * * * *"
+			"*/5 * * * *"
 		]
 	},
 	"upload_source_maps": true,
+	// Visit flagging thresholds (see src/visits.ts)
+	"vars": {
+		"MIN_WEIGHT_G": 3000,
+		"CLEAN_GRACE_MIN": 5,
+		"MERGE_GAP_S": 10
+	},
 	"d1_databases": [
 		{
 			"binding": "DB",
