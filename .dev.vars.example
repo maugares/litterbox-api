@@ -1,0 +1,7 @@
+# Copy to .dev.vars (gitignored) and fill in. Values come from your Tuya IoT
+# Platform cloud project (Overview → Authorization Key) and device list.
+TUYA_ACCESS_ID=
+TUYA_ACCESS_SECRET=
+TUYA_DEVICE_ID=
+# Data center of your Tuya project, e.g. https://openapi.tuyaeu.com (Central Europe)
+TUYA_BASE_URL=
