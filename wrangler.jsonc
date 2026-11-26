@@ -26,6 +26,7 @@
 		{
 			"binding": "DB",
 			"database_name": "litterbox-db",
+			"database_id": "a29aa2dc-dbbe-4c0c-9c70-e243cd9ef234",
 			"migrations_dir": "migrations"
 		}
 	]
