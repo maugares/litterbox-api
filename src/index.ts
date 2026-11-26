@@ -1,14 +1,10 @@
+import { handleApi } from './api';
 import { ingest } from './ingest';
-import { getProperties } from './tuya';
 
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
-		const url = new URL(request.url);
-		// Temporary: unauthenticated, replaced by /api/* with a bearer token in the API step.
-		if (url.pathname === '/status') {
-			const props = await getProperties(env);
-			return Response.json(props);
-		}
+		const { pathname } = new URL(request.url);
+		if (pathname === '/api' || pathname.startsWith('/api/')) return handleApi(request, env);
 		return new Response('Not found', { status: 404 });
 	},
 

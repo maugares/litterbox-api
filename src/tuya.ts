@@ -38,34 +38,40 @@ function pathWithQuery(path: string, query: Query = {}): string {
 
 async function tuyaRequest<T>(env: Env, method: 'GET' | 'POST', path: string, opts: { query?: Query; body?: unknown; token?: string } = {}): Promise<T> {
 	const url = pathWithQuery(path, opts.query);
+	const label = `Tuya ${path.replace(env.TUYA_DEVICE_ID, '{device}')}`; // for error messages; keeps the device ID out of API responses
 	const token = opts.token ?? '';
 	const t = Date.now().toString();
 	const bodyText = opts.body === undefined ? '' : JSON.stringify(opts.body);
 	const stringToSign = [method, await sha256(bodyText), '', url].join('\n');
 	const sign = await hmacSha256(env.TUYA_ACCESS_SECRET, env.TUYA_ACCESS_ID + token + t + stringToSign);
 
-	const res = await fetch(env.TUYA_BASE_URL + url, {
-		method,
-		headers: {
-			client_id: env.TUYA_ACCESS_ID,
-			sign,
-			t,
-			sign_method: 'HMAC-SHA256',
-			access_token: token,
-			'Content-Type': 'application/json',
-		},
-		body: bodyText || undefined,
-	});
-
-	const text = await res.text();
+	let res: Response;
+	let text: string;
+	try {
+		res = await fetch(env.TUYA_BASE_URL + url, {
+			method,
+			headers: {
+				client_id: env.TUYA_ACCESS_ID,
+				sign,
+				t,
+				sign_method: 'HMAC-SHA256',
+				access_token: token,
+				'Content-Type': 'application/json',
+			},
+			body: bodyText || undefined,
+		});
+		text = await res.text();
+	} catch (e) {
+		throw new TuyaError(`${label}: request failed: ${e instanceof Error ? e.message : String(e)}`);
+	}
 	let json: { success?: boolean; result?: T; msg?: string; code?: number };
 	try {
 		json = JSON.parse(text);
 	} catch {
-		throw new TuyaError(`Tuya ${path}: HTTP ${res.status}, non-JSON response: ${text.slice(0, 200)}`, undefined, res.status);
+		throw new TuyaError(`${label}: HTTP ${res.status}, non-JSON response: ${text.slice(0, 200)}`, undefined, res.status);
 	}
 	if (!json.success) {
-		throw new TuyaError(`Tuya ${path}: error ${json.code}: ${json.msg}`, json.code, res.status);
+		throw new TuyaError(`${label}: error ${json.code}: ${json.msg}`, json.code, res.status);
 	}
 	return json.result as T;
 }
